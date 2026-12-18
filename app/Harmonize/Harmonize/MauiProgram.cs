@@ -20,7 +20,7 @@ namespace Harmonize
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiCommunityToolkit()
-                .UseMauiCommunityToolkitMediaElement()
+                .UseMauiCommunityToolkitMediaElement(isAndroidForegroundServiceEnabled: true)
                 .UseMauiApp<App>()
                 .ConfigureFonts(fonts =>
                 {
@@ -98,6 +98,7 @@ namespace Harmonize
             builder.Services.AddSingleton<VideoLibraryPage>();
             builder.Services.AddSingleton<EditMediaEntryPage>();
             builder.Services.AddSingleton<HealthPage>();
+            builder.Services.AddSingleton<StreamTestPage>();
             builder.Services.AddSingleton<TransferListPage>();
             builder.Services.AddSingleton<SeasonLibraryPage>();
             builder.Services.AddSingleton<CreateSeasonPopup>();

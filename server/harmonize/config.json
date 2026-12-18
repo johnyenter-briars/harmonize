@@ -1,7 +1,7 @@
 {
     "harmonize-port": 8000,
     "harmonize-host": "0.0.0.0",
-    "run-qbt": true,
+    "run-qbt": false,
     "run-transfer": true,
     "media-root": "./media",
     "qbt-domain-name": "localhost",

@@ -6,14 +6,6 @@
 		android:roundIcon="@mipmap/appicon_round" 
 		android:usesCleartextTraffic="true"
 		android:supportsRtl="true">
-		<service android:name="CommunityToolkit.Maui.Media.Services" android:exported="false" android:enabled="true" android:foregroundServiceType="mediaPlayback">
-			<intent-filter>
-				<action android:name="android.intent.action.MEDIA_BUTTON" />
-			</intent-filter>
-			<intent-filter>
-				<action android:name="androidx.media3.session.MediaSessionService"/>
-			</intent-filter>
-		</service>
 	</application>
 
 	<uses-permission android:name="android.permission.INTERNET" />

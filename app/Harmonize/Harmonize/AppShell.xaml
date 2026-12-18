@@ -132,4 +132,12 @@
                 Route="HealthStatus" />
         </Tab>
     </FlyoutItem>
+    <FlyoutItem Title="Stream Test">
+        <Tab>
+            <ShellContent
+                Title="Stream Test"
+                ContentTemplate="{DataTemplate view:StreamTestPage}"
+                Route="StreamTest" />
+        </Tab>
+    </FlyoutItem>
 </Shell>

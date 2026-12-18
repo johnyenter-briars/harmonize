@@ -38,6 +38,23 @@ public class HarmonizeClient
         Timeout = new TimeSpan(0, 1, 100),
     };
     #region Utilities
+    public Task<StreamTestSession> CreateStreamTestSession()
+    {
+        return HarmonizeRequest<StreamTestSession>("stream-test/session", HttpMethod.Post);
+    }
+
+    public Uri GetStreamTestAudioUrl(string token)
+    {
+        var prefix = string.IsNullOrWhiteSpace(urlPrefix) ? "" : $"/{urlPrefix.Trim('/')}";
+        var builder = new UriBuilder(useHttps ? "https" : "http", hostName ?? "127.0.0.1")
+        {
+            Port = useHttps ? -1 : port ?? 8000,
+            Path = $"{prefix}/api/stream-test/audio",
+            Query = $"token={Uri.EscapeDataString(token)}"
+        };
+        return builder.Uri;
+    }
+
     public HarmonizeClient SetPort(int port)
     {
         this.port = port;
@@ -378,4 +395,10 @@ public class HarmonizeClient
         return fileBytes;
     }
     #endregion
+}
+
+public sealed class StreamTestSession
+{
+    public required string Token { get; set; }
+    public required DateTime ExpiresAtUtc { get; set; }
 }
