@@ -5,12 +5,11 @@
             "type": "debugpy",
             "request": "launch",
             "module": "uvicorn",
-            "cwd": "${workspaceFolder}/harmonize",
-            "python": "${command:python.interpreterPath}",
+            "cwd": "${workspaceFolder}/server/harmonize",
+            "python": "${workspaceFolder}/server/harmonize/.venv/Scripts/python.exe",
             "args": [
                 "main:app",
                 "--reload",
-                "--debug",
                 "--host",
                 "127.0.0.1"
             ],
@@ -21,8 +20,8 @@
             "type": "debugpy",
             "request": "launch",
             "module": "uvicorn",
-            "cwd": "${workspaceFolder}/harmonize",
-            "python": "${command:python.interpreterPath}",
+            "cwd": "${workspaceFolder}/server/harmonize",
+            "python": "${workspaceFolder}/server/harmonize/.venv/Scripts/python.exe",
             "args": [
                 "main:app",
                 "--reload",
@@ -35,8 +34,8 @@
             "name": "harmonize-public2",
             "type": "debugpy",
             "request": "launch",
-            "cwd": "${workspaceFolder}/harmonize",
-            "python": "${command:python.interpreterPath}",
+            "cwd": "${workspaceFolder}/server/harmonize",
+            "python": "${workspaceFolder}/server/harmonize/.venv/Scripts/python.exe",
             "program": "main.py",
             "jinja": true
         }

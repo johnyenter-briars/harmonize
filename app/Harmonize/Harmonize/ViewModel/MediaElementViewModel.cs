@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Maui.Core.Primitives;
+﻿using CommunityToolkit.Maui.Core;
 using CommunityToolkit.Maui.Views;
 using Harmonize.Client.Model.Playlist;
 using Harmonize.Model;

@@ -26,6 +26,7 @@ from harmonize.router import (
     search,
     season,
     stream,
+    stream_test,
     transfer,
 )
 from harmonize.vpn.shutdown import vpn_shutdown_background_service
@@ -79,6 +80,7 @@ app.include_router(media.router, dependencies=[Depends(get_session)])
 app.include_router(metadata.router, dependencies=[Depends(get_session)])
 app.include_router(search.router, dependencies=[Depends(get_session)])
 app.include_router(stream.router, dependencies=[Depends(get_session)])
+app.include_router(stream_test.router)
 app.include_router(job.router, dependencies=[Depends(get_session)])
 app.include_router(playlist.router, dependencies=[Depends(get_session)])
 app.include_router(season.router, dependencies=[Depends(get_session)])
@@ -103,6 +105,9 @@ if config.enable_auth:
 
     @app.middleware('http')
     async def check_authentication(request: Request, call_next):
+        if request.method in ('GET', 'HEAD') and request.url.path.endswith('/api/stream-test/audio'):
+            # The fixture stream validates its own short-lived token.
+            return await call_next(request)
         auth = request.headers.get('Authorization')
         if not check_permission(request.method, request.url.path, auth):
             return JSONResponse(None, 401, {'WWW-Authenticate': 'Basic'})

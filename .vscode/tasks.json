@@ -5,7 +5,11 @@
         {
             "label": "api-dev",
             "type": "shell",
-            "command": "fastapi dev .\\harmonize\\main.py",
+            "command": "${workspaceFolder}/server/harmonize/.venv/Scripts/python.exe",
+            "args": ["-m", "uvicorn", "main:app", "--reload", "--host", "127.0.0.1"],
+            "options": {
+                "cwd": "${workspaceFolder}/server/harmonize"
+            },
             "presentation": {
                 "group": "development"
             },
@@ -14,7 +18,11 @@
         {
             "label": "api-dev-public",
             "type": "shell",
-            "command": "fastapi dev .\\harmonize\\main.py --host 0.0.0.0",
+            "command": "${workspaceFolder}/server/harmonize/.venv/Scripts/python.exe",
+            "args": ["-m", "uvicorn", "main:app", "--reload", "--host", "0.0.0.0"],
+            "options": {
+                "cwd": "${workspaceFolder}/server/harmonize"
+            },
             "presentation": {
                 "group": "development"
             },

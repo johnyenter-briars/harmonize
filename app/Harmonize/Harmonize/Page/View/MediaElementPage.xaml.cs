@@ -1,5 +1,5 @@
 ﻿using System.ComponentModel;
-using CommunityToolkit.Maui.Core.Primitives;
+using CommunityToolkit.Maui.Core;
 using CommunityToolkit.Maui.Views;
 using Harmonize.ViewModel;
 using Microsoft.Extensions.Logging;
