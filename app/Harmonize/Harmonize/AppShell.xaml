@@ -132,4 +132,12 @@
                 Route="HealthStatus" />
         </Tab>
     </FlyoutItem>
+    <FlyoutItem Title="Server Logs" Icon="icons8_log_50.png">
+        <Tab>
+            <ShellContent
+                Title="Server Logs"
+                ContentTemplate="{DataTemplate view:ServerLogsPage}"
+                Route="ServerLogs" />
+        </Tab>
+    </FlyoutItem>
 </Shell>

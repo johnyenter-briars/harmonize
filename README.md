@@ -1,5 +1,14 @@
 # Harmonize
 
+### Server logs
+
+The server writes one UTC dated file per day as `harmonize-YYYY-MM-DD.log`.
+On Windows the files are in `server/harmonize/log/`; on Linux they are in
+`/var/log/harmonize/`. The service account must be able to create and write
+the Linux directory. For a systemd system service, `LogsDirectory=harmonize` creates
+it with the service's ownership. `GET /api/logs?limit=100` returns the newest
+lines, up to 1000, using the server's existing authentication setting.
+
 ### The Goal 
 
 Content should be free and open. I dream of this future, naive as it is. 
