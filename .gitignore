@@ -32,3 +32,5 @@ database.db.*
 .DS_Store
 
 .dotnet/
+
+server/harmonize/log/
