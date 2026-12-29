@@ -1,6 +1,7 @@
 import asyncio
 import json
 import logging
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
@@ -74,7 +75,11 @@ def test_thepiratebay_uses_javascript_search_api(monkeypatch):
     assert requested == ['https://apibay.org/q.php?q=star+wars&cat=0']
     assert len(results) == 1
     assert results[0].name == 'Example & test'
-    assert results[0].magnet_link == f'magnet:?xt=urn:btih:{"a" * 40}&dn=Example%20%26%20test'
+    magnet_params = parse_qs(urlsplit(results[0].magnet_link).query)
+    assert magnet_params['xt'] == [f'urn:btih:{"a" * 40}']
+    assert magnet_params['dn'] == ['Example & test']
+    assert magnet_params['tr'][0] == 'udp://tracker.opentrackr.org:1337'
+    assert len(magnet_params['tr']) == 13
     assert results[0].number_seeders == 12
     assert results[0].number_leechers == 3
     assert results[0].size == '1.0 GiB'

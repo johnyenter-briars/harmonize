@@ -6,6 +6,29 @@ from urllib.parse import quote, urlencode
 
 from harmonize.defs.magnetlink import MagnetLinkSearchResult
 
+# Apibay returns an info hash but no magnet URL. These announce URLs are present
+# in thepiratebay.org's rendered magnet links; include them when rebuilding one.
+_THEPIRATEBAY_TRACKERS = (
+    'udp://tracker.opentrackr.org:1337',
+    'udp://open.stealth.si:80/announce',
+    'udp://tracker.torrent.eu.org:451/announce',
+    'udp://tracker.bittor.pw:1337/announce',
+    'udp://public.popcorn-tracker.org:6969/announce',
+    'udp://tracker.dler.org:6969/announce',
+    'udp://exodus.desync.com:6969',
+    'udp://open.demonii.com:1337/announce',
+    'udp://glotorrents.pw:6969/announce',
+    'udp://tracker.coppersurfer.tk:6969',
+    'udp://torrent.gresille.org:80/announce',
+    'udp://p4p.arenabg.com:1337',
+    'udp://tracker.internetwarriors.net:1337',
+)
+
+
+def _magnet_link(info_hash: str, name: str) -> str:
+    magnet = f'magnet:?xt=urn:btih:{info_hash}&dn={quote(name)}'
+    return magnet + ''.join(f'&tr={quote(tracker, safe="")}' for tracker in _THEPIRATEBAY_TRACKERS)
+
 
 class ThePirateBayParser:
     # thepiratebay.org renders search results with JavaScript. Fetching search.php
@@ -50,7 +73,7 @@ class ThePirateBayParser:
                 raise ValueError(f'Invalid Apibay result at index {index}: {exc}') from exc
 
             results.append(MagnetLinkSearchResult(
-                magnet_link=f'magnet:?xt=urn:btih:{info_hash}&dn={quote(name)}',
+                magnet_link=_magnet_link(info_hash, name),
                 number_seeders=seeders,
                 number_leechers=leechers,
                 name=name,
