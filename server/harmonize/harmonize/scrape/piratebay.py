@@ -1,7 +1,9 @@
 import re
+from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup as bs
 
+from harmonize.config.harmonizeconfig import HARMONIZE_CONFIG
 from harmonize.defs.magnetlink import MagnetLinkSearchResult
 from harmonize.scrape import transform_torrent_data
 from harmonize.util.fetch import get
@@ -9,9 +11,28 @@ from harmonize.util.fetch import get
 _MAX_RESULTS_TO_RETURN = 100
 
 
+def _piratebay_base_url() -> str:
+    configured = HARMONIZE_CONFIG.piratebay_base_url
+    if not isinstance(configured, str):
+        raise ValueError('piratebay-base-url must be a full site URL such as https://mirror.example')
+
+    parsed = urlsplit(configured)
+    if (
+        parsed.scheme not in ('http', 'https')
+        or not parsed.netloc
+        or parsed.path not in ('', '/')
+        or parsed.query
+        or parsed.fragment
+    ):
+        raise ValueError('piratebay-base-url must be a full site URL without a page path, such as https://mirror.example')
+    if parsed.hostname == 'your-piratebay-mirror.example':
+        raise ValueError('Set piratebay-base-url to the base URL of a compatible Pirate Bay site')
+    return f'{parsed.scheme}://{parsed.netloc}'
+
+
 async def _piratebay_search_page(query: str, page: int) -> list[MagnetLinkSearchResult]:
     query = query.replace('+', ' ')
-    url = f'https://tpb.party/search/{query}/{page}/99/0'
+    url = f'{_piratebay_base_url()}/search/{query}/{page}/99/0'
     headers = {
         'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36'
     }

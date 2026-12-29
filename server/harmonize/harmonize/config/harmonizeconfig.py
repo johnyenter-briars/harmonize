@@ -10,6 +10,7 @@ from harmonize.const import CONFIG_FILE
 @dataclass
 class HarmonizeConfig:
     media_root: str = field()
+    piratebay_base_url: str = field()
     qbt_domain_name: str = field()
     qbt_port: int = field()
     qbt_version: str = field()
@@ -26,6 +27,7 @@ class HarmonizeConfig:
     def __init__(self, config_file: Path):
         with config_file.open('r') as f:
             config = json.load(f)
+            config.setdefault('piratebay-base-url', 'https://your-piratebay-mirror.example')
 
             snake_case_config = {_kebab_to_snake(k): v for k, v in config.items()}
 

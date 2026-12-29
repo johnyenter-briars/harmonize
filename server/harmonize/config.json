@@ -4,6 +4,7 @@
     "run-qbt": true,
     "run-transfer": true,
     "media-root": "./media",
+    "piratebay-base-url": "https://your-piratebay-mirror.example",
     "qbt-domain-name": "localhost",
     "qbt-port": 8080,
     "qbt-version": "v2",
