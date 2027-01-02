@@ -31,7 +31,7 @@
                         Grid.Column="0"
                         Text="Select All"
                         BackgroundColor="{StaticResource Primary}"
-                        TextColor="{StaticResource Black}"
+                        TextColor="{StaticResource White}"
                         FontAttributes="Bold"
                         CornerRadius="12"
                         HeightRequest="46"
@@ -161,7 +161,7 @@
                     <Button
                         Text="{Binding SubmitButtonText}"
                         BackgroundColor="{StaticResource Primary}"
-                        TextColor="{StaticResource Black}"
+                        TextColor="{StaticResource White}"
                         FontAttributes="Bold"
                         CornerRadius="12"
                         HeightRequest="48"

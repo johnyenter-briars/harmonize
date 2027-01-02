@@ -42,7 +42,7 @@
         </HorizontalStackLayout>
     </Shell.TitleView>
 
-    <Grid Padding="0">
+    <Grid Padding="0" BackgroundColor="{StaticResource Gray950}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -50,40 +50,44 @@
 
         <Grid 
             Grid.Row="0"
-            Padding="10"
+            Padding="16,16,16,8"
             ColumnDefinitions="*,*"
-            RowDefinitions="Auto,Auto">
+            RowDefinitions="Auto,Auto,Auto"
+            RowSpacing="12"
+            ColumnSpacing="10">
 
             <Border
                 Grid.Row="0"
                 Grid.ColumnSpan="2"
                 BackgroundColor="{StaticResource Gray900}"
-                Stroke="DarkGray"
+                Stroke="{StaticResource Gray600}"
                 StrokeThickness="1"
                 Padding="5"
-                Margin="0,0,0,10">
+                Margin="0">
 
                 <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="10"/>
+                    <RoundRectangle CornerRadius="16"/>
                 </Border.StrokeShape>
 
                 <SearchBar 
                     x:Name="searchBar"
-                    Placeholder="Search..."
+                    Placeholder="Search torrents"
                     SearchCommand="{Binding SearchCommand}"
                     SearchCommandParameter="{Binding ., Source={x:Reference searchBar}}"
                     Text="{Binding SearchQuery}" 
-                    FontSize="18"
-                    HeightRequest="40"
+                    FontSize="16"
+                    HeightRequest="48"
                     VerticalOptions="Start"
                     HorizontalOptions="FillAndExpand"
                     BackgroundColor="{StaticResource Gray900}" />
             </Border>
 
+            <Label Grid.Row="1" Grid.ColumnSpan="2" Text="SEARCH SOURCES" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource Gray300}" />
+
             <HorizontalStackLayout
-                Grid.Row="1"
+                Grid.Row="2"
                 Grid.Column="0"
-                Spacing="6"
+                Spacing="2"
                 VerticalOptions="Center">
 
                 <CheckBox 
@@ -92,14 +96,14 @@
 
                 <Label 
                     Text="Piratebay"
-                    FontSize="20"
+                    FontSize="14"
                     VerticalOptions="Center" />
             </HorizontalStackLayout>
 
             <HorizontalStackLayout
-                Grid.Row="1"
+                Grid.Row="2"
                 Grid.Column="1"
-                Spacing="6"
+                Spacing="2"
                 VerticalOptions="Center">
 
                 <CheckBox 
@@ -108,7 +112,7 @@
 
                 <Label 
                     Text="xt1337"
-                    FontSize="20"
+                    FontSize="14"
                     VerticalOptions="Center" />
             </HorizontalStackLayout>
 
@@ -129,24 +133,26 @@
             ItemSelected="OnItemSelected"
             ItemTapped="OnItemTapped"
             SeparatorVisibility="None"
+            BackgroundColor="{StaticResource Gray950}"
             HasUnevenRows="True">
 
             <ListView.ItemTemplate>
                 <DataTemplate x:DataType="qbt:MagnetLinkSearchResult">
                     <ViewCell>
                         <components:ListElement
-                            BackgroundColor="{StaticResource Gray900}"
+                            BackgroundColor="Transparent"
                             Opacity="1">
 
                             <Grid
                                 ColumnDefinitions="*,Auto"
                                 RowDefinitions="Auto,Auto,Auto"
-                                Padding="8">
+                                Padding="12">
 
                                 <Label
                                     Grid.Row="0"
                                     Grid.ColumnSpan="2"
                                     Text="{Binding Name}"
+                                    FontSize="16"
                                     FontAttributes="Bold"
                                     LineBreakMode="WordWrap" />
 
@@ -154,14 +160,14 @@
                                     Grid.Row="1"
                                     Grid.ColumnSpan="2"
                                     HeightRequest="1"
-                                    Color="{StaticResource Gray400}" />
+                                    Color="{StaticResource Gray600}" />
 
                                 <Label
                                     Grid.Row="2"
                                     Grid.ColumnSpan="2"
                                     Text="{Binding FullItem}"
-                                    FontSize="13"
-                                    TextColor="{StaticResource Gray200}" />
+                                    FontSize="12"
+                                    TextColor="{StaticResource Gray300}" />
                             </Grid>
 
                         </components:ListElement>

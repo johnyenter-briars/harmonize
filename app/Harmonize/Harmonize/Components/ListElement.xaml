@@ -6,11 +6,12 @@
     <ContentView.ControlTemplate>
         <ControlTemplate>
             <Frame 
-                Margin="5"
+                Margin="6,5"
                 Padding="{Binding CustomPadding, Source={x:Reference Name=ListElementRoot}}" 
-                HasShadow="True" 
-                CornerRadius="5" 
-                BackgroundColor="{StaticResource Gray600}">
+                HasShadow="False"
+                BorderColor="{StaticResource Gray600}"
+                CornerRadius="16"
+                BackgroundColor="{StaticResource Gray900}">
                 <ContentPresenter />
             </Frame>
         </ControlTemplate>

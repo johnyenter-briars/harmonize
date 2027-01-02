@@ -36,12 +36,12 @@
                                     RowDefinitions="Auto"
                                     ColumnDefinitions="*, Auto"
                                     VerticalOptions="Center"
-                                    Padding="10">
+                                    Padding="12">
 
                                     <Label 
                                         Grid.Row="0"
                                         Grid.Column="0"
-                                        FontSize="14" 
+                                        FontSize="15"
                                         Text="{Binding Name}" 
                                         VerticalOptions="Center"
                                         HorizontalOptions="Start" />
@@ -65,9 +65,9 @@
 
         <components:BottomMenu x:Name="bottomMenu" IsVisible="False">
             <Frame 
-                BackgroundColor="{StaticResource Gray600}"
+                BackgroundColor="{StaticResource Gray900}"
                 CornerRadius="16"
-                HasShadow="True"
+                HasShadow="False"
                 Padding="15"
                 VerticalOptions="End"
                 HorizontalOptions="FillAndExpand"
@@ -100,7 +100,7 @@
 
                     <Button Text="Cancel"
                         BackgroundColor="{StaticResource Secondary}"
-                        TextColor="#B3B3B3"
+                        TextColor="{StaticResource White}"
                         FontSize="16"
                         CornerRadius="25"
                         HeightRequest="45"
