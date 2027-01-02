@@ -69,6 +69,7 @@ namespace Harmonize
             builder.Services.AddSingleton<MagnetLinkSearchViewModel>();
             builder.Services.AddSingleton<ManageQbtViewModel>();
             builder.Services.AddSingleton<LogViewModel>();
+            builder.Services.AddSingleton<ServerLogsViewModel>();
             builder.Services.AddSingleton<MediaControlViewModel>();
             builder.Services.AddSingleton<AudioLibraryViewModel>();
             builder.Services.AddSingleton<BottomMenuViewModel>();
@@ -93,6 +94,7 @@ namespace Harmonize
             builder.Services.AddSingleton<MagnetLinkSearchPage>();
             builder.Services.AddSingleton<ManageQbtPage>();
             builder.Services.AddSingleton<LogPage>();
+            builder.Services.AddSingleton<ServerLogsPage>();
             builder.Services.AddSingleton<MediaControlPage>();
             builder.Services.AddSingleton<AudioLibraryPage>();
             builder.Services.AddSingleton<VideoLibraryPage>();

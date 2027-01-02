@@ -21,11 +21,12 @@ def _job_callback(job_function: Callable, args: Any, job: Job, session: Session)
         job_function(args, job, session)
 
         job.status = JobStatus.SUCCEEDED
+        logger.info('Job succeeded id=%s key=%s', job.id, job.key)
 
     except Exception as e:
         job.status = JobStatus.FAILED
         job.error_message = str(e)
-        logger.exception(e)
+        logger.exception('Job failed id=%s key=%s', job.id, job.key)
     finally:
         session.add(job)
         session.commit()
@@ -49,6 +50,7 @@ async def start_job(
     callback_args = (job_function, *input_args, job, session)
 
     thread = StoppableThread(target=_job_callback, args=callback_args)
+    logger.info('Job started id=%s key=%s description=%s', job.id, job.key, description)
     thread.start()
 
     Jobs[job.id] = (thread, job)
@@ -70,3 +72,4 @@ async def cancel_job(job_id: uuid.UUID) -> None:
     thread.join()
 
     Jobs.pop(job.id)
+    logger.info('Job canceled id=%s key=%s', job.id, job.key)

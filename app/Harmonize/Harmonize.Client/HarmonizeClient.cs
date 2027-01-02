@@ -231,6 +231,11 @@ public class HarmonizeClient
     #endregion
 
     #region Health
+    public async Task<ServerLogsResponse> GetServerLogs(int limit = 100)
+    {
+        return await HarmonizeRequest<ServerLogsResponse>($"logs?limit={limit}", HttpMethod.Get);
+    }
+
     public async Task<HealthStatusResponse> GetHealthStatus()
     {
         return await HarmonizeRequest<HealthStatusResponse>($"health/status", HttpMethod.Get);

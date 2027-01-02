@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session
 from sqlmodel import Session, select
 
 from harmonize.config.harmonizeconfig import HARMONIZE_CONFIG
+from harmonize.config.logconfig import SERVER_LOG
 from harmonize.const import SUBTITLE_EXTENSIONS, SUPPORTED_EXTENSIONS, VIDEO_EXTENSIONS
 from harmonize.db.database import get_new_session, get_session_non_gen
 from harmonize.db.models import (
@@ -549,6 +550,7 @@ async def qbt_background_service():
             session: Session = get_session_non_gen()
 
             downloads = await list_downloads()
+            SERVER_LOG.trace('qBittorrent poll found %d downloads', len(downloads))
 
             for download in downloads:
                 job_key = f'QBT-{download.name}'

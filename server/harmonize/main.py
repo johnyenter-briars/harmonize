@@ -3,7 +3,6 @@ import base64
 import logging
 from contextlib import asynccontextmanager
 from datetime import datetime
-from logging.config import dictConfig
 
 import uvicorn
 from fastapi import Depends, FastAPI
@@ -13,12 +12,13 @@ from starlette.requests import Request
 import harmonize.config
 import harmonize.config.harmonizeconfig
 import harmonize.config.harmonizesecrets
-from harmonize.config.logconfig import LogConfig
+from harmonize.config.logconfig import SERVER_LOG
 from harmonize.db.database import create_db_tables, get_session
 from harmonize.qbt.qbt import qbt_background_service
 from harmonize.router import (
     health,
     job,
+    logs,
     media,
     metadata,
     playlist,
@@ -33,7 +33,7 @@ from harmonize.vpn.shutdown import vpn_shutdown_background_service
 config = harmonize.config.harmonizeconfig.HARMONIZE_CONFIG  # type: ignore
 secrets = harmonize.config.harmonizesecrets.HARMONIZE_SECRETS
 
-dictConfig(LogConfig().model_dump())
+SERVER_LOG.configure()
 
 logger = logging.getLogger('harmonize')
 
@@ -84,6 +84,7 @@ app.include_router(playlist.router, dependencies=[Depends(get_session)])
 app.include_router(season.router, dependencies=[Depends(get_session)])
 app.include_router(transfer.router, dependencies=[Depends(get_session)])
 app.include_router(health.router, dependencies=[Depends(get_session)])
+app.include_router(logs.router)
 
 if config.run_qbt:
     app.include_router(qbt.router, dependencies=[Depends(get_session)])
@@ -113,4 +114,4 @@ create_db_tables()
 
 
 if __name__ == '__main__':
-    uvicorn.run(app, host=config.harmonize_host, port=config.harmonize_port)
+    uvicorn.run(app, host=config.harmonize_host, port=config.harmonize_port, log_config=None)
