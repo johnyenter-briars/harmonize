@@ -21,14 +21,12 @@
 
     <ScrollView>
     <VerticalStackLayout Padding="16,20,16,32" Spacing="12">
-        <Label Text="PREFERENCES" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource AccentText}" />
-        <Label Text="Settings" FontSize="28" FontAttributes="Bold" />
         <Border BackgroundColor="{StaticResource Gray900}" Stroke="{StaticResource Gray600}" Padding="16" Margin="0,0,0,8">
             <Border.StrokeShape>
                 <RoundRectangle CornerRadius="16" />
             </Border.StrokeShape>
             <VerticalStackLayout Spacing="5">
-                <Label Text="APP VERSION" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource Gray300}" />
+                <Label Text="Version" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Gray300}" />
                 <Label Text="{Binding BuildVersion}" FontSize="13" LineBreakMode="WordWrap" TextColor="{StaticResource OffWhite}" />
             </VerticalStackLayout>
         </Border>

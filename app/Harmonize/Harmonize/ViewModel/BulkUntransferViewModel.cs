@@ -67,8 +67,8 @@ public class BulkUntransferViewModel(
         ? "No files selected"
         : $"{SelectedCount} file{(SelectedCount == 1 ? "" : "s")} selected";
     public string SubmitButtonText => SelectedCount == 0
-        ? "Submit"
-        : $"Submit ({SelectedCount})";
+        ? "Untransfer"
+        : $"Untransfer ({SelectedCount})";
 
     public ICommand RefreshCommand => new Command(async () => await LoadTransferredEntries());
     public ICommand ToggleSelectionCommand => new Command<SelectableMediaEntry>(entry =>

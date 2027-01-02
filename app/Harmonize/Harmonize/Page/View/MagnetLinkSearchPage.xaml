@@ -52,7 +52,7 @@
             Grid.Row="0"
             Padding="16,16,16,8"
             ColumnDefinitions="*,*"
-            RowDefinitions="Auto,Auto,Auto"
+            RowDefinitions="Auto,Auto"
             RowSpacing="12"
             ColumnSpacing="10">
 
@@ -82,10 +82,8 @@
                     BackgroundColor="{StaticResource Gray900}" />
             </Border>
 
-            <Label Grid.Row="1" Grid.ColumnSpan="2" Text="SEARCH SOURCES" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource Gray300}" />
-
             <HorizontalStackLayout
-                Grid.Row="2"
+                Grid.Row="1"
                 Grid.Column="0"
                 Spacing="2"
                 VerticalOptions="Center">
@@ -101,7 +99,7 @@
             </HorizontalStackLayout>
 
             <HorizontalStackLayout
-                Grid.Row="2"
+                Grid.Row="1"
                 Grid.Column="1"
                 Spacing="2"
                 VerticalOptions="Center">

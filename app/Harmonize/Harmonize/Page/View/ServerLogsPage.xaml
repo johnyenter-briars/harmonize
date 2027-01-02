@@ -8,18 +8,14 @@
     x:TypeArguments="viewModels:ServerLogsViewModel"
     x:DataType="viewModels:ServerLogsViewModel"
     Title="Server Logs">
-    <Grid RowDefinitions="Auto,Auto,Auto,*" RowSpacing="12" Padding="16,20" BackgroundColor="{StaticResource Gray950}">
-        <VerticalStackLayout Spacing="4">
-            <Label Text="SERVER ACTIVITY" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource AccentText}" />
-            <Label Text="Recent logs" FontSize="26" FontAttributes="Bold" />
-        </VerticalStackLayout>
-        <HorizontalStackLayout Grid.Row="1" Spacing="10" VerticalOptions="Center">
+    <Grid RowDefinitions="Auto,Auto,*" RowSpacing="12" Padding="16,20" BackgroundColor="{StaticResource Gray950}">
+        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
             <Label Text="Latest entries" VerticalOptions="Center" FontSize="13" TextColor="{StaticResource Gray200}" />
             <Entry Text="{Binding LimitText}" Keyboard="Numeric" WidthRequest="76" BackgroundColor="{StaticResource Gray900}" />
             <Button Text="Refresh" Command="{Binding RefreshCommand}" />
         </HorizontalStackLayout>
-        <Label Grid.Row="2" Text="{Binding ErrorMessage}" TextColor="{StaticResource Delete}" />
-        <CollectionView Grid.Row="3" ItemsSource="{Binding Lines}" BackgroundColor="{StaticResource Gray950}">
+        <Label Grid.Row="1" Text="{Binding ErrorMessage}" TextColor="{StaticResource Delete}" />
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Lines}" BackgroundColor="{StaticResource Gray950}">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="viewModels:ServerLogLine">
                     <Border BackgroundColor="{StaticResource Gray900}" Stroke="{StaticResource Gray600}" Padding="12" Margin="0,0,0,7">

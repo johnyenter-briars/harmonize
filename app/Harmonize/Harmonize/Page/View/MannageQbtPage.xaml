@@ -23,12 +23,11 @@
             Grid.Row="0" 
             Padding="16,16,16,8"
             ColumnDefinitions="*,*"
-            RowDefinitions="Auto,Auto"
+            RowDefinitions="Auto"
             RowSpacing="8"
         >
-            <Label Grid.Row="0" Grid.ColumnSpan="2" Text="SORT DOWNLOADS" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource Gray300}" />
             <HorizontalStackLayout
-                Grid.Row="1"
+                Grid.Row="0"
                 Grid.Column="0"
                 >
                 <CheckBox 
@@ -45,7 +44,7 @@
                     />
             </HorizontalStackLayout>
             <HorizontalStackLayout
-                Grid.Row="1"
+                Grid.Row="0"
                 Grid.Column="1"
                 >
                 <CheckBox 

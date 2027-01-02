@@ -12,9 +12,8 @@
     Title="Harmonize">
 
     <Shell.FlyoutHeader>
-        <Grid Padding="24,32,24,24" RowDefinitions="Auto,Auto" RowSpacing="5">
+        <Grid Padding="24,32,24,24">
             <Label Text="HARMONIZE" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource OffWhite}" />
-            <Label Grid.Row="1" Text="Your media, in one place" FontSize="13" TextColor="{StaticResource Gray200}" />
         </Grid>
     </Shell.FlyoutHeader>
 

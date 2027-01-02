@@ -10,7 +10,7 @@
     <!-- Dark surfaces and a teal accent are shared by the shell and content pages. -->
 
     <Color x:Key="Primary">#217F75</Color>
-    <Color x:Key="AccentText">#6DD0BF</Color>
+    <Color x:Key="UntransferAction">#A94F35</Color>
     <Color x:Key="PrimaryDark">#132C2D</Color>
     <Color x:Key="PrimaryDarkText">#F2F7F5</Color>
     <Color x:Key="Secondary">#6F609A</Color>
