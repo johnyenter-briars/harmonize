@@ -19,22 +19,21 @@
         </ResourceDictionary>
     </ContentPage.Resources>
 
-    <StackLayout>
-        <Label 
-            Text="{Binding BuildVersion}" 
-            FontSize="Large" 
-            FontAttributes="Bold"
-            TextColor="White"
-            BackgroundColor="{StaticResource SecondaryDark}"  
-            Padding="10,5"
-            HorizontalOptions="Center"
-            VerticalOptions="Center"
-            Margin="0,10,0,10"
-            HorizontalTextAlignment="Center"/>
+    <ScrollView>
+    <VerticalStackLayout Padding="16,20,16,32" Spacing="12">
+        <Border BackgroundColor="{StaticResource Gray900}" Stroke="{StaticResource Gray600}" Padding="16" Margin="0,0,0,8">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="16" />
+            </Border.StrokeShape>
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Version" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Gray300}" />
+                <Label Text="{Binding BuildVersion}" FontSize="13" LineBreakMode="WordWrap" TextColor="{StaticResource OffWhite}" />
+            </VerticalStackLayout>
+        </Border>
 
-        <toolkit:Expander IsExpanded="False">
+        <toolkit:Expander IsExpanded="False" BackgroundColor="{StaticResource Gray900}" Margin="0,4">
             <toolkit:Expander.Header>
-                <Grid ColumnDefinitions="*,Auto">
+                <Grid ColumnDefinitions="*,Auto" Padding="16,14">
                     <Label Text="Server" FontSize="Large" FontAttributes="Bold" VerticalOptions="Center" />
                     <Image Source="icons8_collapse_50.png" 
                            Rotation="{Binding Source={RelativeSource AncestorType={x:Type toolkit:Expander}}, Path=IsExpanded, Converter={StaticResource BooleanToRotationConverter}}" 
@@ -47,7 +46,7 @@
                 </Grid>
             </toolkit:Expander.Header>
             <toolkit:Expander.Content>
-                <StackLayout Spacing="8">
+                <StackLayout Spacing="8" Padding="16,0,16,16">
                     <Label Text="Domain Name" FontSize="Medium" VerticalOptions="Center" />
                     <Entry x:Name="DomainNameEntry"
                            Placeholder="Enter the domain name" 
@@ -89,9 +88,9 @@
             </toolkit:Expander.Content>
         </toolkit:Expander>
 
-        <toolkit:Expander IsExpanded="False">
+        <toolkit:Expander IsExpanded="False" BackgroundColor="{StaticResource Gray900}" Margin="0,4">
             <toolkit:Expander.Header>
-                <Grid ColumnDefinitions="*,Auto">
+                <Grid ColumnDefinitions="*,Auto" Padding="16,14">
                     <Label Text="App" FontSize="Large" FontAttributes="Bold" VerticalOptions="Center" />
                     <Image Source="icons8_collapse_50.png" 
                            Rotation="{Binding Source={RelativeSource AncestorType={x:Type toolkit:Expander}}, Path=IsExpanded, Converter={StaticResource BooleanToRotationConverter}}" 
@@ -104,7 +103,7 @@
                 </Grid>
             </toolkit:Expander.Header>
             <toolkit:Expander.Content>
-                <StackLayout Spacing="8">
+                <StackLayout Spacing="8" Padding="16,0,16,16">
                     <Label Text="Default Page on Launch" FontSize="Medium" VerticalOptions="Center" />
                     <Entry x:Name="DefaultPageOnLaunch" 
                            Placeholder="Enter default page" 
@@ -132,9 +131,9 @@
             </toolkit:Expander.Content>
         </toolkit:Expander>
 
-        <toolkit:Expander IsExpanded="False">
+        <toolkit:Expander IsExpanded="False" BackgroundColor="{StaticResource Gray900}" Margin="0,4">
             <toolkit:Expander.Header>
-                <Grid ColumnDefinitions="*,Auto">
+                <Grid ColumnDefinitions="*,Auto" Padding="16,14">
                     <Label Text="Kodi" FontSize="Large" FontAttributes="Bold" VerticalOptions="Center" />
                     <Image Source="icons8_collapse_50.png" 
                            Rotation="{Binding Source={RelativeSource AncestorType={x:Type toolkit:Expander}}, Path=IsExpanded, Converter={StaticResource BooleanToRotationConverter}}" 
@@ -147,7 +146,7 @@
                 </Grid>
             </toolkit:Expander.Header>
             <toolkit:Expander.Content>
-                <StackLayout Spacing="8">
+                <StackLayout Spacing="8" Padding="16,0,16,16">
                     <Label Text="Domain Name" FontSize="Medium" VerticalOptions="Center" />
                     <Entry x:Name="KodiDomainNameEntry"
                            Placeholder="Enter the domain name" 
@@ -177,9 +176,9 @@
             </toolkit:Expander.Content>
         </toolkit:Expander>
 
-        <toolkit:Expander IsExpanded="False">
+        <toolkit:Expander IsExpanded="False" BackgroundColor="{StaticResource Gray900}" Margin="0,4">
             <toolkit:Expander.Header>
-                <Grid ColumnDefinitions="*,Auto">
+                <Grid ColumnDefinitions="*,Auto" Padding="16,14">
                     <Label Text="TVC" FontSize="Large" FontAttributes="Bold" VerticalOptions="Center" />
                     <Image Source="icons8_collapse_50.png" 
                            Rotation="{Binding Source={RelativeSource AncestorType={x:Type toolkit:Expander}}, Path=IsExpanded, Converter={StaticResource BooleanToRotationConverter}}" 
@@ -192,7 +191,7 @@
                 </Grid>
             </toolkit:Expander.Header>
             <toolkit:Expander.Content>
-                <StackLayout Spacing="8">
+                <StackLayout Spacing="8" Padding="16,0,16,16">
                     <Label Text="Domain Name" FontSize="Medium" VerticalOptions="Center" />
                     <Entry x:Name="TVCDomainNameEntry"
                            Placeholder="Enter the domain name" 
@@ -210,5 +209,6 @@
             </toolkit:Expander.Content>
         </toolkit:Expander>
 
-    </StackLayout>
+    </VerticalStackLayout>
+    </ScrollView>
 </pages:BasePage>

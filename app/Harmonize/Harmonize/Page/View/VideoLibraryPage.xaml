@@ -59,7 +59,7 @@
                 Scale="0.6"
                 BackgroundColor="Transparent"
                 VerticalOptions="Center"
-                Command="{Binding OpenBulkUntransferCommand}" 
+                Command="{Binding OpenBulkUntransferCommand}"
                 Clicked="ScaleButton">
                     <ImageButton.Behaviors>
                         <toolkit:IconTintColorBehavior
@@ -71,21 +71,21 @@
     </Shell.TitleView>
 
 
-    <Grid Padding="10"
+    <Grid Padding="0"
           RowDefinitions="Auto,*"
-          BackgroundColor="{StaticResource Gray900}">
+          BackgroundColor="{StaticResource Gray950}">
 
         <Border
             Grid.Row="0"
             BackgroundColor="{StaticResource Gray900}"
-            Stroke="DarkGray"
+            Stroke="{StaticResource Gray600}"
             StrokeThickness="1"
             Padding="5"
-            Margin="0,0,0,10"
+            Margin="10,10,10,0"
             IsVisible="{Binding SearchBarVisible}">
 
             <Border.StrokeShape>
-                <RoundRectangle CornerRadius="10"/>
+                <RoundRectangle CornerRadius="16"/>
             </Border.StrokeShape>
 
             <SearchBar
@@ -102,9 +102,10 @@
 
         <RefreshView
             Grid.Row="1"
+            Margin="10,0,10,10"
             IsRefreshing="{Binding FetchingData}"
             Command="{Binding RefreshCommand}"
-            BackgroundColor="{StaticResource Gray900}">
+            BackgroundColor="{StaticResource Gray950}">
 
             <CollectionView
                 ItemsSource="{Binding MediaEntries}"
@@ -113,18 +114,18 @@
                 RemainingItemsThresholdReachedCommand="{Binding LoadMoreCommand}"
                 VerticalOptions="FillAndExpand"
                 HorizontalOptions="FillAndExpand"
-                BackgroundColor="{StaticResource Gray900}"
+                BackgroundColor="{StaticResource Gray950}"
                 >
 
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="harmonizeModel:MediaEntry">
                         <components:ListElement
-                            BackgroundColor="{StaticResource Gray900}"
+                            BackgroundColor="Transparent"
                             Opacity="1">
 
                             <Grid
                                 ColumnDefinitions="*,Auto"
-                                Padding="8"
+                                Padding="12"
                                 VerticalOptions="Center">
 
                                 <Grid.GestureRecognizers>
@@ -137,7 +138,7 @@
                                 <Label
                                     Grid.Column="0"
                                     Text="{Binding Name}"
-                                    FontSize="14"
+                                    FontSize="15"
                                     VerticalOptions="Center"
                                     TextColor="{StaticResource OffWhite}" />
 
@@ -179,69 +180,73 @@
             </CollectionView>
         </RefreshView>
 
-        <components:BottomMenu x:Name="bottomMenu" IsVisible="False">
-            <Border
-                BackgroundColor="{StaticResource Gray600}"
-                Padding="15"
-                VerticalOptions="End"
-                AbsoluteLayout.LayoutBounds="0,1,1,AutoSize"
-                AbsoluteLayout.LayoutFlags="PositionProportional, WidthProportional"
-                >
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="15" />
-                </Border.StrokeShape>
+        <Grid
+            x:Name="bottomMenu"
+            Grid.Row="0"
+            Grid.RowSpan="2"
+            ZIndex="10"
+            IsVisible="False"
+            BackgroundColor="{StaticResource Gray950}"
+            Padding="20,24"
+            RowDefinitions="Auto,Auto,*"
+            RowSpacing="20">
 
-                <Grid RowDefinitions="Auto,Auto" RowSpacing="12">
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Actions" FontSize="24" FontAttributes="Bold" VerticalOptions="Center" />
+                <Button
+                    x:Name="closeActionsButton"
+                    Grid.Column="1"
+                    Text="✕"
+                    BackgroundColor="{StaticResource Gray900}"
+                    TextColor="{StaticResource OffWhite}"
+                    WidthRequest="48"
+                    HeightRequest="48"
+                    Padding="0"
+                    Clicked="OnOpenBottomSheetClicked" />
+            </Grid>
 
-                    <Grid>
-                        <Button
-                            Text="✕"
-                            BackgroundColor="Transparent"
-                            TextColor="{StaticResource Gray300}"
-                            FontSize="18"
-                            WidthRequest="32"
-                            HeightRequest="32"
-                            HorizontalOptions="End"
-                            VerticalOptions="Start"
-                            Padding="0"
-                            Margin="0"
-                            Clicked="OnOpenBottomSheetClicked" />
-                    </Grid>
+            <Label
+                Grid.Row="1"
+                Text="{Binding SelectedMediaEntry.Name}"
+                FontSize="17"
+                FontAttributes="Bold"
+                TextColor="{StaticResource Gray200}"
+                LineBreakMode="WordWrap" />
 
-                    <StackLayout Grid.Row="1" Spacing="12">
+            <VerticalStackLayout Grid.Row="2" Spacing="12">
+                <Button
+                    x:Name="toggleTransferButton"
+                    Text="Transfer to media system"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="{StaticResource White}"
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    HeightRequest="56"
+                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:VideoLibraryViewModel}}, Path=ToggleTransferToMediaSystem}"
+                    Clicked="OnOpenBottomSheetClicked">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding SelectedMediaEntry.Transferred}" Value="True">
+                            <Setter Property="Text" Value="Remove from media system" />
+                            <Setter Property="BackgroundColor" Value="{StaticResource UntransferAction}" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
 
-                        <Button
-                            Text="Toggle Transfer to Media System"
-                            BackgroundColor="{StaticResource Primary}"
-                            TextColor="Black"
-                            FontAttributes="Bold"
-                            FontSize="16"
-                            CornerRadius="12"
-                            HeightRequest="48"
-                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:VideoLibraryViewModel}}, Path=ToggleTransferToMediaSystem}"
-                            Clicked="OnOpenBottomSheetClicked"
-                            />
+                <Button
+                    x:Name="addToSeasonButton"
+                    Text="Add to season"
+                    BackgroundColor="{StaticResource Secondary}"
+                    TextColor="{StaticResource White}"
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    HeightRequest="56"
+                    Clicked="OnOpenBottomSheetClicked" />
+            </VerticalStackLayout>
+        </Grid>
 
-                        <Button
-                            Text="Add to Season"
-                            BackgroundColor="Transparent"
-                            TextColor="{StaticResource Primary}"
-                            FontSize="16"
-                            CornerRadius="12"
-                            HeightRequest="48"
-                            BorderColor="{StaticResource Primary}"
-                            BorderWidth="1" 
-                            Clicked="OnOpenBottomSheetClicked"
-                            />
-
-                    </StackLayout>
-                </Grid>
-            </Border>
-        </components:BottomMenu>
-
-        <components:BottomMenu x:Name="filterMenu" IsVisible="False">
+        <components:BottomMenu x:Name="filterMenu" Grid.Row="0" Grid.RowSpan="2" ZIndex="9" IsVisible="False" BackgroundColor="#B0101A1C">
             <Border 
-                BackgroundColor="{StaticResource Gray600}"
+                BackgroundColor="{StaticResource Gray900}"
                 Padding="15"
                 VerticalOptions="End"
                 AbsoluteLayout.LayoutBounds="0, 1, 1, AutoSize"

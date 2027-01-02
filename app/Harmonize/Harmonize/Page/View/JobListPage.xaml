@@ -59,14 +59,14 @@
 
         <Border
             BackgroundColor="{StaticResource Gray900}"
-            Stroke="DarkGray"
+            Stroke="{StaticResource Gray600}"
             StrokeThickness="1"
             Padding="5"
             IsVisible="{Binding SearchBarVisible}"
             Margin="0,0,0,10">
 
             <Border.StrokeShape>
-                <RoundRectangle CornerRadius="10"/>
+                <RoundRectangle CornerRadius="16"/>
             </Border.StrokeShape>
 
             <SearchBar 
@@ -76,8 +76,8 @@
                 SearchCommand="{Binding SearchCommand}"
                 SearchCommandParameter="{Binding ., Source={x:Reference searchBar}}"
                 Text="{Binding SearchQuery}" 
-                FontSize="18"
-                HeightRequest="40"
+                FontSize="16"
+                HeightRequest="48"
                 VerticalOptions="Start"
                 HorizontalOptions="FillAndExpand"
                 TextColor="{StaticResource OffWhite}" />
@@ -99,7 +99,9 @@
                         <components:ListElement>
                             <Grid
                                 ColumnDefinitions="*,Auto"
-                                RowDefinitions="Auto,*,*,*">
+                                RowDefinitions="Auto,Auto,Auto,Auto"
+                                RowSpacing="8"
+                                Padding="12">
 
                                 <Grid.GestureRecognizers>
                                     <TapGestureRecognizer 
@@ -117,7 +119,7 @@
                                     Grid.Row="1"
                                     Grid.ColumnSpan="2"
                                     HeightRequest="1"
-                                    Color="{StaticResource Gray400}" />
+                                    Color="{StaticResource Gray600}" />
 
                                 <Label
                                     Grid.Row="2"

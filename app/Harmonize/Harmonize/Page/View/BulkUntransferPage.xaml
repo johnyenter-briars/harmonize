@@ -31,7 +31,7 @@
                         Grid.Column="0"
                         Text="Select All"
                         BackgroundColor="{StaticResource Primary}"
-                        TextColor="{StaticResource Black}"
+                        TextColor="{StaticResource White}"
                         FontAttributes="Bold"
                         CornerRadius="12"
                         HeightRequest="46"
@@ -147,10 +147,6 @@
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                 <VerticalStackLayout Spacing="4" VerticalOptions="Center">
                     <Label
-                        Text="Ready to submit"
-                        FontSize="13"
-                        TextColor="{StaticResource Gray200}" />
-                    <Label
                         Text="{Binding SelectedCountText}"
                         FontSize="16"
                         FontAttributes="Bold"
@@ -160,8 +156,8 @@
                 <Grid Grid.Column="1" VerticalOptions="Center">
                     <Button
                         Text="{Binding SubmitButtonText}"
-                        BackgroundColor="{StaticResource Primary}"
-                        TextColor="{StaticResource Black}"
+                        BackgroundColor="{StaticResource UntransferAction}"
+                        TextColor="{StaticResource White}"
                         FontAttributes="Bold"
                         CornerRadius="12"
                         HeightRequest="48"

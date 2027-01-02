@@ -13,7 +13,7 @@
     xmlns:components="clr-namespace:Harmonize.Components"
     Title="Manage QBT">
 
-    <Grid Padding="0">
+    <Grid Padding="0" BackgroundColor="{StaticResource Gray950}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -21,8 +21,10 @@
 
         <Grid 
             Grid.Row="0" 
-            ColumnDefinitions="150, 75"
-            RowDefinitions="*"
+            Padding="16,16,16,8"
+            ColumnDefinitions="*,*"
+            RowDefinitions="Auto"
+            RowSpacing="8"
         >
             <HorizontalStackLayout
                 Grid.Row="0"
@@ -38,11 +40,11 @@
                     Text="Order by Name"
                     HorizontalOptions="Center"
                     VerticalOptions="Center"
-                    FontSize="15"
+                    FontSize="13"
                     />
             </HorizontalStackLayout>
             <HorizontalStackLayout
-                Grid.Row="1"
+                Grid.Row="0"
                 Grid.Column="1"
                 >
                 <CheckBox 
@@ -55,7 +57,7 @@
                     Text="Order by Percentage"
                     HorizontalOptions="Center"
                     VerticalOptions="Center"
-                    FontSize="15"
+                    FontSize="13"
                     />
             </HorizontalStackLayout>
         </Grid>
@@ -72,6 +74,7 @@
                 IsVisible="{Binding NotFetchingData}"
                 ItemTapped="OnItemTapped"
                 SeparatorVisibility="None"
+                BackgroundColor="{StaticResource Gray950}"
                 HasUnevenRows="True"
                 >
                 <ListView.ItemTemplate>
@@ -81,7 +84,9 @@
                             <components:ListElement>
                                 <Grid
                                     ColumnDefinitions="*, *"
-                                    RowDefinitions="Auto, *, *, *"
+                                    RowDefinitions="Auto,Auto,Auto,Auto"
+                                    RowSpacing="8"
+                                    Padding="12"
                                 >
                                     <Label
                                         Grid.Row="0"
@@ -92,11 +97,11 @@
                                     <BoxView
                                         Grid.Row="1"
                                         Grid.ColumnSpan="2"
-                                        HeightRequest="1" Color="{StaticResource Gray400}"/>
+                                        HeightRequest="1" Color="{StaticResource Gray600}"/>
                                     <Label
                                         Grid.Row="2"
                                         Grid.ColumnSpan="2"
-                                        TextColor="{StaticResource Gray200}"
+                                        TextColor="{StaticResource Gray300}"
                                         Text="{Binding FullItemDescription}" 
                                         VerticalOptions="Center"
                                     />

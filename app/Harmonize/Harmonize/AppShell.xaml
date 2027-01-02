@@ -8,8 +8,14 @@
     Shell.FlyoutBehavior="Flyout"
     Shell.BackgroundColor="{StaticResource PrimaryDark}"
     FlyoutBackgroundColor="{StaticResource PrimaryDark}"
-    Shell.FlyoutWidth="210"
+    Shell.FlyoutWidth="280"
     Title="Harmonize">
+
+    <Shell.FlyoutHeader>
+        <Grid Padding="24,32,24,24">
+            <Label Text="HARMONIZE" FontSize="22" FontAttributes="Bold" TextColor="{StaticResource OffWhite}" />
+        </Grid>
+    </Shell.FlyoutHeader>
 
     <FlyoutItem 
                 Title="Media Control" 

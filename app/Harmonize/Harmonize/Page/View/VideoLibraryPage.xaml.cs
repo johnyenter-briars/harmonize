@@ -1,8 +1,8 @@
-﻿using AlohaKit.Animations;
-using CommunityToolkit.Maui.Views;
+﻿using CommunityToolkit.Maui.Views;
 using Harmonize.Client;
 using Harmonize.Client.Model.Media;
 using Harmonize.Components;
+using Harmonize.Extensions;
 using Harmonize.Model;
 using Harmonize.Service;
 using Harmonize.ViewModel;
@@ -19,7 +19,6 @@ public partial class VideoLibraryPage : BasePage<VideoLibraryViewModel>
     private readonly HarmonizeClient harmonizeClient;
     private readonly FailsafeService failsafeService;
     private readonly AddToSeasonViewModel addToSeasonViewModel;
-    private object? previousSender = null;
 
     public VideoLibraryPage(
         VideoLibraryViewModel viewModel,
@@ -52,58 +51,56 @@ public partial class VideoLibraryPage : BasePage<VideoLibraryViewModel>
     }
     private async void OnOpenBottomSheetClicked(object sender, EventArgs e)
     {
-        if (sender is Button button)
+        if (sender is not Button button)
         {
-            if (button.Text != "Toggle Transfer to Media System" && 
-                button.Text != "Add to Season" && 
-                button.Text != "✕")
+            return;
+        }
+
+        if (button == closeActionsButton || button == toggleTransferButton || button == addToSeasonButton)
+        {
+            await HideActionsAsync();
+            if (button == addToSeasonButton)
             {
-                var currentScale = button.Scale;
-                await button.Animate(new StoryBoard(
-                  [
-                     new ScaleToAnimation { Scale = 2, Duration = "150" },
-                     new ScaleToAnimation { Scale = currentScale, Duration = "100" }
-                  ]));
-            }
-
-            if (!bottomMenu.IsVisible)
-            {
-                await bottomMenu.ShowAsync();
-            }
-            else
-            {
-                if (sender == previousSender)
-                {
-                    await bottomMenu.HideAsync();
-                }
-
-                if (button.Text == "Toggle Transfer to Media System")
-                {
-                    await bottomMenu.HideAsync();
-                }
-
-                if (button.Text == "Add to Season")
-                {
-                    await bottomMenu.HideAsync();
-                }
-
-                if (button.Text == "✕")
-                {
-                    await bottomMenu.HideAsync();
-                }
-            }
-
-            previousSender = sender;
-
-            if (button.Text == "Add to Season")
-            {
-                var mediaEntry = viewModel.SelectedMediaEntry;
-
-                var popup = new AddToSeasonPopup(harmonizeClient, failsafeService, addToSeasonViewModel, mediaEntry);
-
+                var popup = new AddToSeasonPopup(
+                    harmonizeClient, failsafeService, addToSeasonViewModel, viewModel.SelectedMediaEntry);
                 this.ShowPopup(popup);
             }
+            return;
         }
+
+        base.ScaleButton(sender, e);
+        if (filterMenu.IsVisible)
+        {
+            await filterMenu.HideAsync();
+        }
+        bottomMenu.Opacity = 0;
+        bottomMenu.IsVisible = true;
+        await bottomMenu.FadeTo(1, 180);
+    }
+
+    private async Task HideActionsAsync()
+    {
+        await bottomMenu.FadeTo(0, 140);
+        bottomMenu.IsVisible = false;
+        bottomMenu.Opacity = 1;
+    }
+
+    protected override bool OnBackButtonPressed()
+    {
+        if (bottomMenu.IsVisible)
+        {
+            bottomMenu.IsVisible = false;
+            bottomMenu.Opacity = 1;
+            return true;
+        }
+
+        if (filterMenu.IsVisible)
+        {
+            filterMenu.IsVisible = false;
+            return true;
+        }
+
+        return base.OnBackButtonPressed();
     }
 
     private void TapGestureRecognizer_Tapped(object sender, TappedEventArgs e)
@@ -130,6 +127,11 @@ public partial class VideoLibraryPage : BasePage<VideoLibraryViewModel>
     private async void OnFilterClicked(object sender, EventArgs e)
     {
         base.ScaleButton(sender, e);
+
+        if (bottomMenu.IsVisible)
+        {
+            await HideActionsAsync();
+        }
 
         if(!filterMenu.IsVisible)
         {

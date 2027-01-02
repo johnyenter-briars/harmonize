@@ -57,19 +57,19 @@
     <Grid
         Padding="10"
         RowDefinitions="Auto,*"
-        BackgroundColor="{StaticResource Gray900}">
+        BackgroundColor="{StaticResource Gray950}">
 
         <Border
             Grid.Row="0"
             BackgroundColor="{StaticResource Gray900}"
-            Stroke="DarkGray"
+            Stroke="{StaticResource Gray600}"
             StrokeThickness="1"
             Padding="5"
             Margin="0,0,0,10"
             IsVisible="{Binding SearchBarVisible}">
 
             <Border.StrokeShape>
-                <RoundRectangle CornerRadius="10"/>
+                <RoundRectangle CornerRadius="16"/>
             </Border.StrokeShape>
 
             <SearchBar
@@ -88,7 +88,7 @@
             Grid.Row="1"
             IsRefreshing="{Binding FetchingData}"
             Command="{Binding RefreshCommand}"
-            BackgroundColor="{StaticResource Gray900}">
+            BackgroundColor="{StaticResource Gray950}">
 
             <CollectionView
                 ItemsSource="{Binding Seasons}"
@@ -97,17 +97,17 @@
                 RemainingItemsThresholdReachedCommand="{Binding LoadMoreCommand}"
                 VerticalOptions="FillAndExpand"
                 HorizontalOptions="FillAndExpand"
-                BackgroundColor="{StaticResource Gray900}">
+                BackgroundColor="{StaticResource Gray950}">
 
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="harmonizeModel:Season">
                         <components:ListElement
-                            BackgroundColor="{StaticResource Gray900}"
+                            BackgroundColor="Transparent"
                             Opacity="1">
 
                             <Grid
                                 ColumnDefinitions="*,Auto"
-                                Padding="8"
+                                Padding="12"
                                 VerticalOptions="Center">
 
                                 <Grid.GestureRecognizers>
@@ -119,7 +119,7 @@
                                 <Label
                                     Grid.Column="0"
                                     Text="{Binding Name}"
-                                    FontSize="14"
+                                    FontSize="15"
                                     VerticalOptions="Center"
                                     TextColor="{StaticResource OffWhite}" />
 
